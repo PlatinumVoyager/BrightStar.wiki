@@ -4,6 +4,12 @@
 
 # Setup
 
+Execute:
+``` 
+git clone https://github.com/PlatinumVoyager/BrightStar.git && cd BrightStar
+./install.sh
+./bin/BRIGHTSTAR --help
+```
 
 
 For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.org/rfc/rfc6886.txt)
