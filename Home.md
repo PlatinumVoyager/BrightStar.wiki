@@ -1,6 +1,6 @@
 # About
 
-**BrightStar** is a SSDP framework aimed at analyzing HTTPU (HTTP UDP) responses received from the LAN (Local Area Network) 
+**BrightStar** is a SSDP (Simple Service Discovery Protocol) framework aimed at analyzing HTTPU (HTTP UDP) responses received from the LAN (Local Area Network) 
 it utilizes the deployment of *SSDP Discover* messages to the local administrative scope multicast address (domain) which is by default on **most** networks: "*239.255.255.250:1900*"
 
 
