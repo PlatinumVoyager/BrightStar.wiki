@@ -1,1 +1,1 @@
-BRIGHTSTAR SSDP Framework (WireEye 2023)
+WireEye 2023. Copyleft. All free rights reserved.
