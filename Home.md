@@ -32,8 +32,10 @@ MX:1
 MAN:"ssdp:discover"
 
 ```
-
 For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.org/rfc/rfc6886.txt)
+
+
+<br/>
 
 # Setup
 
@@ -111,6 +113,28 @@ quit/q/exit	exit the console application and close stdin
 
 [SUBSHELL:#SSDP]>
 ```
+The **_INVOKE System Subshell_** is the inline subshell used for loading the statically configured base _TOML_ configuration files into memory, which are needed by BRIGHTSTAR when setting up module options to custom operator defined values.
+
+To begin using the core feature set of BRIGHTSTAR you must load the configuration files into system memory by executing `setmod load`:
+```
+[SUBSHELL:#SSDP]> setmod load
+[*] BRIGHTSTAR::Info => Loading configuration files from primary source location on FS (file system)
+	[CONFIG] Loaded TOML data stream from file "src/config/defaultcfg.toml" successfully
+	[CONFIG] Loaded TOML data stream from file "src/modules/mods.toml" successfully
+
+[SUBSHELL:#SSDP]> 
+```
+Once these files are properly initialized within the virtually allocated memory space of the calling program (BRIGHTSTAR) you can now execute `setmod list`:
+```
+[SUBSHELL:#SSDP]> setmod list
+
+ ID   Name              Description                                                      
+---- ----------------- ------------------------------------------------------------------
+ 1    httpu-discovery   Discover SSDP controllers on the local area network via HTTP UDP 
+
+[SUBSHELL:#SSDP]> 
+```
+
 
 <br/>
 
