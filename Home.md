@@ -8,9 +8,6 @@
 
 **BrightStar** is a SSDP (Simple Service Discovery Protocol) framework aimed at analyzing HTTPU (HTTP UDP) responses received from the LAN (Local Area Network). It utilizes the deployment of *SSDP Discover* messages to the local administrative scope multicast address (channel) which is by default on **most** networks: "*239.255.255.250:1900*"
 
-
-<img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/1bbd88a4-1b86-4f77-b34f-b1f7d4d7c07b" width="650" height="250"/>
-
 <br/>
 
 # What is SSDP?
@@ -120,12 +117,16 @@ quit/q/exit	exit the console application and close stdin
 # Features
 + TAB Completion via the [GNU libreadline](https://tiswww.case.edu/php/chet/readline/rltop.html) library
   + All separate console instances of the BRIGHTSTAR SSDP framework have individual character buffers with respects to their supported commands
+
 + Advanced table formation via the [libfort](https://github.com/seleznevae/libfort) library by [seleznevae](https://github.com/seleznevae) on Github
 + Command history traversal (_Utilize the arrow keys to sift through previous commands_)
   + A quantitative amount amassing up to **100** individual commands can be saved for usage indefinitely 
+
 + Modular interface for setting up SSDP Discovery messages
   + Generous boundary limited modifiable options when building the SSDP Discovery message
+
 + Interchangeable value declarations on _httpu-discovery_ module setup via a base _TOML_ configuration file
+  + _Can be found under_ `src/config/defaultcfg.toml`
 
 <br/>
 
