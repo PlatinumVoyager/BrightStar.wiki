@@ -6,6 +6,21 @@ it utilizes the deployment of *SSDP Discover* messages to the local administrati
 
 <img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/1bbd88a4-1b86-4f77-b34f-b1f7d4d7c07b" width="650" height="250"/>
 
+<br/>
+
+# What is SSDP?
+More precisely the *Simple Discovery Service Protocol* is a HTTP over UDP based protocol in which UPnP (Universal Plug n (and) Play) capable devices that are addressed to a LAN invoke the capability for automatic service setup, configuration and discovery. Upon establishing a proper Internet Protocol address these devices known as **_SSDP Controllers_** advertise their presence on a network by sending *HTTPU NOTIFY* (NOTIFY * HTTP/1.1) messages to the local administrative multicast scope address (239.255.255.250:1900). SSDP Controllers will wait (listen) on a IPv4 UDP based socket that is registered to receive multicast messages from the reserved SSDP scope address and send a _HTTP UDP unicast_ response message to the **_SSDP Control Point_** that originally initiated the SSDP (_HTTP UDP multicast_) Discovery (M-SEARCH * HTTP/1.1) message.
+
+### Discovery 
+Consequently a **_SSDP Control Point_** is a device sending the HTTP UDP multicast (M-SEARCH * HTTP/1.1) message to the reserved SSDP scope address. This device is maintained externally by a human source, or via network induced automation. Within the bounds of the multicast HTTP UDP message sent to the multicast scope address, the following HTTP headers that MUST be included to be successfully processed by the SSDP Controller are as follows:
+ * Initial HTTP header (usually = M-SEARCH)
+ * Host - The IANA reserved multicast scope address: **_239.255.255.250:1900_**
+ * ST - The URI (_Uniform Resource Identifier_) or scheme used to target specific network services that _may_ be offered by a SSDP Controller on the local area network. 
+ * MX - The maximum amount of time in seconds in which the remote SSDP Controller will wait upon before sending the initial HTTP UDP unicast response to the SSDP Control Point, thus preventing a unicast based ingress of network traffic to the CP's NIC (_Network Interface Card_).
+ * MAN - Mandatory Extension
+
+<br/>
+
 # Setup
 
 Execute:
