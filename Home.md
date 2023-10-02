@@ -1,3 +1,6 @@
+
+![image](https://github.com/PlatinumVoyager/BrightStar/assets/116006542/e86764f7-e94c-47cc-bcde-69a28f5274c6)
+
 # About
 
 **BrightStar** is a SSDP (Simple Service Discovery Protocol) framework aimed at analyzing HTTPU (HTTP UDP) responses received from the LAN (Local Area Network). It (BRIGHTSTAR) utilizes the deployment of *SSDP Discover* messages to the local administrative scope multicast address (channel) which is by default on **most** networks: "*239.255.255.250:1900*"
@@ -19,16 +22,41 @@ Consequently an **_SSDP Control Point_** is a device sending the HTTP UDP multic
  * MX - The maximum amount of time in seconds in which the remote SSDP Controller will wait upon before sending the initial HTTP UDP unicast response to the SSDP Control Point, thus preventing a unicast based ingress of network traffic to the CP's NIC (_Network Interface Card_).
  * MAN - The _Mandatory Extension Declaration_ or MAN for short is a dynamic extension of an HTTP client. Most notably in the case of SSDP (MAN = "ssdp:discover") the mandatory extension is used to declare that the SSDP Control Point is pointing towards an HTTP UDP M-SEARCH request. The INTERNET-DRAFT for "_Mandatory Extensions in HTTP_" can be found [here](https://www.w3.org/Protocols/HTTP/ietf-http-ext/draft-frystyk-http-mandatory).
 
-<br/>
+#### Generic M-SEARCH message
+The following generic HTTP UDP multicast message is defined as:
+```
+M-SEARCH * HTTP/1.1
+Host:239.255.255.250:1900
+ST:ssdp:all
+MX:1
+MAN:"ssdp:discover"
+
+```
 
 # Setup
 
-Execute:
-``` 
-git clone https://github.com/PlatinumVoyager/BrightStar.git && cd BrightStar
-./install.sh
-./bin/BRIGHTSTAR --help
+On a Debian based distribution run the following in your default terminal environment (teletype device):
+
+_Acquire the primary source files_: 
+   * `git clone https://github.com/PlatinumVoyager/BrightStar.git && cd BrightStar`
+
+_Build the main modules and install to the `bin` directory_: 
+   * `./install.sh`
+
+_Then execute_:
+   * `./bin/BRIGHTSTAR --help`
+
+Which should send the following informational text to stdout (standard out):
 ```
+BRIGHTSTAR v0.9.1 (WireEye 2023)
+
+OPERATIONAL HELP
+================
+
+-h/--help		show operational support for BRIGHTSTAR
+--console		interact with operator console through current process
+```
+
 
 
 For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.org/rfc/rfc6886.txt)
