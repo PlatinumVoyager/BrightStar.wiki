@@ -198,7 +198,7 @@ ST => "upnp:rootdevice"
 [MODULE:#SSDP(httpu-discovery)]$ 
 ```
 
-The caveat to this is that you can **ONLY** supply supported Search Target strings to `set ST <VALUE>`. To learn about the supported __Search Target strings_ you can call `show targets` within _httpu-discovery_ or by calling `targets` within the *INVOKE System Subshell*
+The caveat to this is that you can **ONLY** supply supported Search Target strings to `set ST <VALUE>`. To learn about the supported _Search Target strings_ you can call `show targets` within _httpu-discovery_ or by calling `targets` within the _INVOKE System Subshell_.
 
 Running `show targets` would produce the following output to stdout:
 ```
@@ -230,6 +230,87 @@ Running `show targets` would produce the following output to stdout:
 │ 21 │ urn:schemas-upnp-org:device:ContentDirectory:4         │
 │ 22 │ urn:schemas-upnp-org:device:PrintQueue:1               │
 └────┴────────────────────────────────────────────────────────┘
+```
+
+Additionally you can also define which option you would like to view when calling `show`. To engage in viewing a targeted option you would call `show <OPTION>` which would display the currently set value. For example, to show the recently set _Search Target_ (ST) you can execute the following command `show ST`:
+
+```
+[MODULE:#SSDP(httpu-discovery)]$ show ST
+SEARCH TARGET
+=============
+                                                                                               
+  Description                                                                 Value            
+  the engagement string for the root control point via HTTP M-SEARCH header   upnp:rootdevice
+
+[MODULE:#SSDP(httpu-discovery)]$
+```
+
+If you've made it this far into the process of using BRIGHTSTAR you are prepared to send your SSDP Discover message to the local administrative multicast scope address (channel). To do so you can call either `start`, `init` or `run`:
+```
+[MODULE:#SSDP(httpu-discovery)]$ run
+[+] BRIGHTSTAR::Info => static iteration over optional values completed
+
+CURRENT OPTIONS
+===============
+
+	Name		Value
+	----		-----
+	MSA		239.255.255.250
+	PORT		1900
+	ST		upnp:rootdevice
+	SSDPMX		1
+	PMX		3
+	TIMEOUT		120
+
+[+] Executing => "./modules/bin/httpu-discovery.mod 239.255.255.250 1900 upnp:rootdevice 1 3 120"
+[*] Sending target message:
+"
+M-SEARCH * HTTP/1.1
+Host:239.255.255.250:1900
+ST:upnp:rootdevice
+MX:1
+MAN:"ssdp:discover"
+
+"
+to scope multicast address 239.255.255.250:1900
+
+Press <ENTER> to send device traffic relay || Press <CTRL + c> to abort...
+```
+
+This will begin the main relay methods of HTTPU-DISCOVERY and send directed HTTP UDP messages to the reserved SSDP multicast channel either set to the default source address and port values or to the predefined specified operator values.
+
+Upon a successful run you should see the following output displayed to stdout:
+```
+[+] SENT HTTPU SSDP M-SEARCH MESSAGE TO MULTICAST SCOPE ADDRESS #1
+[+] SENT HTTPU SSDP M-SEARCH MESSAGE TO MULTICAST SCOPE ADDRESS #2
+[+] SENT HTTPU SSDP M-SEARCH MESSAGE TO MULTICAST SCOPE ADDRESS #3
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ HTTPU-REPLY #1 => 192.168.0.129:2367                            ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ HTTP/1.1 200 OK                                                 ┃
+┃ CACHE-CONTROL: max-age=1800                                     ┃
+┃ DATE: Sep, 12 2023 07:59:53 GMT                                 ┃
+┃ EXT:                                                            ┃
+┃ LOCATION: http://192.168.0.129:1900/main.xml                    ┃
+┃ SERVER: LG TV/latest UPnP/1.0 LG TV 5AU78C/latest               ┃
+┃ ST: upnp:rootdevice                                             ┃
+┃ USN: uuid:fa3b9531-b43d-41fc-d43c-c5f7b89d8a5d::upnp:rootdevice ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ HTTPU-REPLY #2 => 192.168.0.1:9809             ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ HTTP/1.1 200 OK                                ┃
+┃ CACHE-CONTROL: max-age=1800                    ┃
+┃ DATE: Sep, 12 2023 08:00:00 GMT                ┃
+┃ EXT:                                           ┃
+┃ LOCATION: http://192.168.0.1:1900/igd.xml      ┃
+┃ SERVER: TPLINK/0AU5 UPnP/1.0 TPLINK/latest     ┃
+┃ ST: uuid:fcab4233-a53f-31ca-a51d-7a5eb19d8a3e  ┃
+┃ USN: uuid:fcab4233-a53f-31ca-a51d-7a5eb19d8a3e ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
 ```
 
 <br/>
