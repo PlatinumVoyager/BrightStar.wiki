@@ -23,6 +23,7 @@ Consequently an **_SSDP Control Point_** is a device sending the HTTP UDP multic
  * MAN - The _Mandatory Extension Declaration_ or MAN for short is a dynamic extension of an HTTP client. Most notably in the case of SSDP (MAN = "ssdp:discover") the mandatory extension is used to declare that the SSDP Control Point is pointing towards an HTTP UDP M-SEARCH request. The INTERNET-DRAFT for "_Mandatory Extensions in HTTP_" can be found [here](https://www.w3.org/Protocols/HTTP/ietf-http-ext/draft-frystyk-http-mandatory).
 
 #### Generic M-SEARCH message
+
 The following generic HTTP UDP multicast message is defined as:
 ```
 M-SEARCH * HTTP/1.1
@@ -65,6 +66,7 @@ OPERATIONAL HELP
 Using the BRIGHTSTAR SSDP framework requires _zero_ previous experience in setting up and or using WireEye. BRIGHTSTAR is a sub-module of the WireEye tool-suite. BRIGHTSTAR is *NOT* a GUI (_Graphical User Interface_) based application. It is a CLI (_Command Line Interface_) based toolset aimed at LAN device data propagation.
 
 ### Interacting with the locally bound process
+
 You must initialize BRIGHTSTAR with the following command:
 + `./bin/BRIGHTSTAR --console`
 
@@ -81,7 +83,12 @@ HELP/? to display options
 
 [BRIGHTSTAR:0]>
 ```
-This is known as the "_Primary Execution Interface_" (PEI). Upon loading the _PEI_ you must call "_invoke_" if you wish to use the built-in SSDP module (HTTPU-DISCOVERY). Calling "_invoke_" loads the **_INVOKE System Subshell_** which is the primary console interface for loading and setting target modules to use for local network reconnaissance. Thus execute the following:
+
+This is known as the "_Primary Execution Interface_" (PEI). Upon loading the _PEI_ you must call "_invoke_" if you wish to use the built-in SSDP module (HTTPU-DISCOVERY). 
+
+
+### Diving deeper into the Abyss: Invoke System Subshell
+Calling "_invoke_" loads the **_INVOKE System Subshell_** which is the primary console interface for loading and setting target modules to use for local network reconnaissance. Thus execute the following:
 + `[BRIGHTSTAR:0]> invoke`
 
 Results in:
@@ -112,9 +119,10 @@ clear		clear the current console buffer (stdout)
 quit/q/exit	exit the console application and close stdin
 ```
 
-### Invoke System Subshell
 The **_INVOKE System Subshell_** (ISS) is the inline subshell used for loading the statically configured base _TOML_ configuration files into memory, which are needed by BRIGHTSTAR when setting predefined module options to custom operator defined values.
 
+
+### Staging main modules
 To begin using the core feature set of BRIGHTSTAR you must load the configuration files into system memory by executing `setmod load`:
 ```
 [SUBSHELL:#SSDP]> setmod load
@@ -131,7 +139,6 @@ Once these files are properly initialized within the virtually allocated memory 
  1    httpu-discovery   Discover SSDP controllers on the local area network via HTTP UDP 
 ```
 
-### Getting to the goodies
 To pass to the final stage of BRIGHTSTAR in regards to SSDP Discovery you need to set the primary scope (ISS) to the _ID value_ or _Name value_ of the targeted module to use via `setmod 1` or `setmod httpu-discovery`:
 ```
 [SUBSHELL:#SSDP]> setmod 1
@@ -160,6 +167,69 @@ show
 clear		clear the current console buffer (stdout)
 back		return to the invoke SUBSHELL console (BRIGHTSTAR:#SSDP)
 init/start/run	stage the primary execution method (main module) to an ACTIVE state
+```
+
+### Getting to the goodies
+To start building your custom SSDP (HTTP UDP) Discovery message you can either start by calling `set` or `show`. Calling the `show` command will list the default options loaded from memory. Calling the `set` command will replace the default/generic value to the operator (you) defined value of the 3rd argument passed to `set`. For example..
+
+To show all defined default values execute `show`:
+```
+[MODULE:#SSDP(httpu-discovery)]$ show
+
+ Option   Description                                                                       Value           
+-------- --------------------------------------------------------------------------------- -----------------
+ PORT     primary port of target multicast domain                                           1900            
+ MSA      local administrative multicast scope address for SSDP (HTTP/UDP)                  239.255.255.250 
+ SOCKT    maximum SO_RCVTIMEO (SOL_SOCKET) timeout duration in seconds                      120             
+ SSDPMX   maximum interval for server "wait" response duration in seconds                   1               
+ PMX      the maximum amount of packets to send into the target multicast domain            3               
+ ST       the engagement string for the root control point via HTTP M-SEARCH header         ssdp:all        
+ MANEXT   mandatory extension string for the root control point (must be "ssdp:discover")   ssdp:discover
+```
+This listing shows the minimum options required to execute the primary module successfully. You can set/target an option to change by calling `set <OPTION> <VALUE>` according to the boundaries imposed on that option. Boundaries essentially are limiting factors when it comes to setting custom values to prevent obscure or unsupported input from being supplied by the end user (i.e, operator, you). 
+
+An example wherein you set the _Search Target_ from "_ssdp:all_" to a predefined value such as "__upnp:rootdevice__" would look like the following:
+```
+[MODULE:#SSDP(httpu-discovery)]$ set ST upnp:rootdevice
+[*] Loading supported search target strings into memory
+[+] Target array positioned in memory at 0x560a1e4c8dc0
+
+ST => "upnp:rootdevice"
+[MODULE:#SSDP(httpu-discovery)]$ 
+```
+
+The caveat to this is that you can **ONLY** supply supported Search Target strings to `set ST <VALUE>`. To learn about the supported __Search Target strings_ you can call `show targets` within _httpu-discovery_ or by calling `targets` within the *INVOKE System Subshell*
+
+Running `show targets` would produce the following output to stdout:
+```
+[MODULE:#SSDP(httpu-discovery)]$ show targets
+
+┌────┬────────────────────────────────────────────────────────┐
+│ ID │ SEARCH TARGET                                          │
+├────┼────────────────────────────────────────────────────────┤
+│ 1  │ ssdp:all                                               │
+│ 2  │ upnp:rootdevice                                        │
+│ 3  │ urn:schemas-upnp-org:device:WANConnectionDevice:1      │
+│ 4  │ urn:schemas-upnp-org:device:InternetGatewayDevice:1    │
+│ 5  │ urn:schemas-upnp-org:device:InternetGatewayDevice:2    │
+│ 6  │ urn:schemas-upnp-org:device:WANCommonInterfaceConfig:1 │
+│ 7  │ urn:schemas-upnp-org:device:MediaServer:1              │
+│ 8  │ urn:schemas-upnp-org:device:MediaServer:2              │
+│ 9  │ urn:schemas-upnp-org:device:MediaServer:3              │
+│ 10 │ urn:schemas-upnp-org:device:MediaServer:4              │
+│ 11 │ urn:schemas-upnp-org:device:MediaRenderer:1            │
+│ 12 │ urn:schemas-upnp-org:device:MediaRenderer:2            │
+│ 13 │ urn:schemas-upnp-org:device:MediaRenderer:3            │
+│ 14 │ urn:schemas-upnp-org:device:BinaryLight:1              │
+│ 15 │ urn:schemas-upnp-org:device:DimmableLight:1            │
+│ 16 │ urn:schemas-upnp-org:device:TemperatureSensor:1        │
+│ 17 │ urn:schemas-upnp-org:device:AlarmClock:1               │
+│ 18 │ urn:schemas-upnp-org:device:ContentDirectory:1         │
+│ 19 │ urn:schemas-upnp-org:device:ContentDirectory:2         │
+│ 20 │ urn:schemas-upnp-org:device:ContentDirectory:3         │
+│ 21 │ urn:schemas-upnp-org:device:ContentDirectory:4         │
+│ 22 │ urn:schemas-upnp-org:device:PrintQueue:1               │
+└────┴────────────────────────────────────────────────────────┘
 ```
 
 <br/>
