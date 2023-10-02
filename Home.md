@@ -36,6 +36,8 @@ MAN:"ssdp:discover"
 
 ```
 
+For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.org/rfc/rfc6886.txt)
+
 # Setup
 
 On a Debian based distribution run the following in your default terminal environment (teletype device):
@@ -117,10 +119,13 @@ quit/q/exit	exit the console application and close stdin
 
 # Features
 + TAB Completion via the [GNU libreadline](https://tiswww.case.edu/php/chet/readline/rltop.html) library
+  + All separate console instances of the BRIGHTSTAR SSDP framework have individual character buffers with respects to their supported commands
++ Advanced table formation via the [libfort](https://github.com/seleznevae/libfort) library by [seleznevae](https://github.com/seleznevae) on Github
 + Command history traversal (_Utilize the arrow keys to sift through previous commands_)
+  + A quantitative amount amassing up to **100** individual commands can be saved for usage indefinitely 
 + Modular interface for setting up SSDP Discovery messages
-+ The ability to set the _Search Target_ to it's numerical ID equivalent
-+ Show default or operator set values with "show _VALUE_" or simply "_show_" to show ALL configured options 
+  + Generous boundary limited modifiable options when building the SSDP Discovery message
++ Interchangeable value declarations on _httpu-discovery_ module setup via a base _TOML_ configuration file
 
 <br/>
 
@@ -130,9 +135,7 @@ quit/q/exit	exit the console application and close stdin
 - [ ] Integrate core SQLite functionality.
 - [ ] Extend HTTPU-DISCOVERY to support additional quality of life feature sets.
   - [ ] Add MAXCOUNT _TOML_ configuration parameter to support limiting ingress HTTPU unicast responses printed to stdout.
-- [ ] When loading base configuration files (modules, and default values for SSDP operations) display file stats below
+- [ ] Upon loading base configuration files (modules, and default values for SSDP operations) display file stats below
     including a SHA256 sum, generic EXIF (_Exchangeable Image File Format_) data, etc.
 
 <br/>
-
-For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.org/rfc/rfc6886.txt)
