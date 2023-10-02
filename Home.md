@@ -1,5 +1,5 @@
 
-![image](https://github.com/PlatinumVoyager/BrightStar/assets/116006542/e86764f7-e94c-47cc-bcde-69a28f5274c6)
+![image](https://github.com/PlatinumVoyager/BrightStar/assets/116006542/3aea9ba5-9c1d-4769-8ed1-445dad75d5b7)
 
 # About
 
