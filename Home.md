@@ -57,6 +57,8 @@ OPERATIONAL HELP
 --console		interact with operator console through current process
 ```
 
+# Usage
 
+Work in progress. _Stand by_.
 
 For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.org/rfc/rfc6886.txt)
