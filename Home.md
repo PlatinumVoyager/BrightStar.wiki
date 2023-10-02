@@ -26,12 +26,12 @@ Consequently an **_SSDP Control Point_** is a device sending the HTTP UDP multic
 
 The following generic HTTP UDP multicast message is defined as:
 ```
-M-SEARCH * HTTP/1.1
-Host:239.255.255.250:1900
-ST:ssdp:all
-MX:1
-MAN:"ssdp:discover"
-
+M-SEARCH * HTTP/1.1\r\n
+Host:239.255.255.250:1900\r\n
+ST:ssdp:all\r\n
+MX:1\r\n
+MAN:"ssdp:discover"\r\n
+\r\n
 ```
 For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.org/rfc/rfc6886.txt)
 
