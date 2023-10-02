@@ -3,7 +3,7 @@
 
 # About
 
-**BrightStar** is a SSDP (Simple Service Discovery Protocol) framework aimed at analyzing HTTPU (HTTP UDP) responses received from the LAN (Local Area Network). It (BRIGHTSTAR) utilizes the deployment of *SSDP Discover* messages to the local administrative scope multicast address (channel) which is by default on **most** networks: "*239.255.255.250:1900*"
+**BrightStar** is a SSDP (Simple Service Discovery Protocol) framework aimed at analyzing HTTPU (HTTP UDP) responses received from the LAN (Local Area Network). It utilizes the deployment of *SSDP Discover* messages to the local administrative scope multicast address (channel) which is by default on **most** networks: "*239.255.255.250:1900*"
 
 
 <img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/1bbd88a4-1b86-4f77-b34f-b1f7d4d7c07b" width="650" height="250"/>
@@ -11,7 +11,7 @@
 <br/>
 
 # What is SSDP?
-More precisely the *Simple Discovery Service Protocol* is a HTTP over UDP based protocol in which UPnP (Universal Plug n (and) Play) capable devices that are addressed to a LAN invoke the capability for automatic service setup, configuration and discovery. Upon establishing a proper Internet Protocol address these devices known as **_SSDP Controllers_** advertise their presence on a network by sending *HTTPU NOTIFY* (NOTIFY * HTTP/1.1) messages to the local administrative multicast scope address (239.255.255.250:1900). SSDP Controllers will wait (listen) on a IPv4 UDP based socket that is registered to receive multicast messages from the reserved SSDP scope address and send an _HTTP UDP unicast_ response message to the **_SSDP Control Point_** that originally initiated the SSDP (_HTTP UDP multicast_) Discovery (M-SEARCH * HTTP/1.1) message.
+More precisely the *Simple Discovery Service Protocol* is an HTTP over UDP based protocol in which UPnP (Universal Plug n (and) Play) capable devices that are addressed to a LAN invoke the capability for automatic service setup, configuration and discovery. Upon establishing a proper Internet Protocol address these devices known as **_SSDP Controllers_** advertise their presence on a network by sending *HTTPU NOTIFY* (NOTIFY * HTTP/1.1) messages to the local administrative multicast scope address (239.255.255.250:1900). SSDP Controllers will wait (listen) on a IPv4 UDP based socket that is registered to receive multicast messages from the reserved SSDP scope address and send an _HTTP UDP unicast_ response message to the **_SSDP Control Point_** that originally initiated the SSDP (_HTTP UDP multicast_) Discovery (M-SEARCH * HTTP/1.1) message.
 
 ### Discovery 
 
