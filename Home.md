@@ -1,5 +1,12 @@
+<p align="center">
+<img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/3aea9ba5-9c1d-4769-8ed1-445dad75d5b7"/>
+</p>
 
-![image](https://github.com/PlatinumVoyager/BrightStar/assets/116006542/3aea9ba5-9c1d-4769-8ed1-445dad75d5b7)
+<p align="center"><i>"Gaze above and know this..all stars eventually die out."</i></p>
+
+[![Doc](https://img.shields.io/badge/doc-wiki-blue.svg)](https://github.com/seleznevae/libfort/wiki)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 
 # About
 
@@ -46,7 +53,7 @@ _Build the main modules and install to the `bin` directory_:
 _Then execute_:
    * `./bin/BRIGHTSTAR --help`
 
-Which should send the following informational text to stdout (standard out):
+Which should send the following informational text to stdout (standard output):
 ```
 BRIGHTSTAR v0.9.1 (WireEye 2023)
 
@@ -58,8 +65,77 @@ OPERATIONAL HELP
 ```
 
 # Usage
+Using the BRIGHTSTAR SSDP framework requires _zero_ previous experience in setting up and or using WireEye. BRIGHTSTAR is a sub-module of the WireEye tool-suite. BRIGHTSTAR is *NOT* a GUI (_Graphical User Interface_) based application. It is a CLI (_Command Line Interface_) based toolset aimed at LAN device data propagation.
 
-Work in progress. _Stand by_.
+### Interacting with the locally bound process
+You must initialize BRIGHTSTAR with the following command:
++ `./bin/BRIGHTSTAR --console`
+
+```
+[*] Invoking primary identifier => "--console"
+[+] BRIGHTSTAR::Info => Console initialized
+
+BRIGHTSTAR v0.9.1 (WireEye 2023)
+Console Access Time: 12:00:00 PM
+
+"I have a feeling we're not in Kansas anymore."
+
+HELP/? to display options
+
+[BRIGHTSTAR:0]>
+```
+This is known as the "_Primary Execution Interface_" (PEI). Upon loading the _PEI_ you must call "_invoke_" if you wish to use the built-in SSDP module (HTTPU-DISCOVERY). Calling "_invoke_" loads the **_INVOKE System Subshell_** which is the primary console interface for loading and setting target modules to use for local network reconnaissance. Thus execute the following:
++ `[BRIGHTSTAR:0]> invoke`
+
+Results in:
+```
+[*] Invoking primary identifier => "invoke"
+
+INVOKE System Subshell version 3.3
+
+HELP/? to display options
+
+[SUBSHELL:#SSDP]> ?
+
+COMMANDS
+========
+
+help/?		display this message indicator for usage information
+targets		display maintained information about operational search targets
+
+setmod
+	set auxiliary module to load for primary operation
+
+	load		load primary configuration information (REQUIRED)
+	list/?		list supported importable engagement modules
+	<name>/<id>	set the primary engagement module/id to use
+
+back		return to the primary operator console (BRIGHTSTAR)
+clear		clear the current console buffer (stdout)
+quit/q/exit	exit the console application and close stdin
+
+[SUBSHELL:#SSDP]>
+```
+
+<br/>
+
+# Features
++ TAB Completion via the [GNU libreadline](https://tiswww.case.edu/php/chet/readline/rltop.html) library
++ Command history traversal (_Utilize the arrow keys to sift through previous commands_)
++ Modular interface for setting up SSDP Discovery messages
++ The ability to set the _Search Target_ to it's numerical ID equivalent
++ Show default or operator set values with "show _VALUE_" or simply "_show_" to show ALL configured options 
+
+<br/>
+
+# Future Roadmap
+
+- [x] Build primary module for SSDP discovery over LAN.
+- [ ] Integrate core SQLite functionality.
+- [ ] Extend HTTPU-DISCOVERY to support additional quality of life feature sets.
+  - [ ] Add MAXCOUNT _TOML_ configuration parameter to support limiting ingress HTTPU unicast responses printed to stdout.
+- [ ] When loading base configuration files (modules, and default values for SSDP operations) display file stats below
+    including a SHA256 sum, generic EXIF (_Exchangeable Image File Format_) data, etc.
 
 <br/>
 
