@@ -110,31 +110,57 @@ setmod
 back		return to the primary operator console (BRIGHTSTAR)
 clear		clear the current console buffer (stdout)
 quit/q/exit	exit the console application and close stdin
-
-[SUBSHELL:#SSDP]>
 ```
-The **_INVOKE System Subshell_** is the inline subshell used for loading the statically configured base _TOML_ configuration files into memory, which are needed by BRIGHTSTAR when setting up module options to custom operator defined values.
+
+### Invoke System Subshell
+The **_INVOKE System Subshell_** (ISS) is the inline subshell used for loading the statically configured base _TOML_ configuration files into memory, which are needed by BRIGHTSTAR when setting predefined module options to custom operator defined values.
 
 To begin using the core feature set of BRIGHTSTAR you must load the configuration files into system memory by executing `setmod load`:
 ```
 [SUBSHELL:#SSDP]> setmod load
 [*] BRIGHTSTAR::Info => Loading configuration files from primary source location on FS (file system)
 	[CONFIG] Loaded TOML data stream from file "src/config/defaultcfg.toml" successfully
-	[CONFIG] Loaded TOML data stream from file "src/modules/mods.toml" successfully
-
-[SUBSHELL:#SSDP]> 
+	[CONFIG] Loaded TOML data stream from file "src/modules/mods.toml" successfully 
 ```
-Once these files are properly initialized within the virtually allocated memory space of the calling program (BRIGHTSTAR) you can now execute `setmod list`:
+Once these files are properly initialized within the virtually allocated memory space of the calling process you can now execute `setmod list` to obtain a listing of the currently supported modules that BRIGHTSTAR has to offer:
 ```
 [SUBSHELL:#SSDP]> setmod list
 
  ID   Name              Description                                                      
 ---- ----------------- ------------------------------------------------------------------
  1    httpu-discovery   Discover SSDP controllers on the local area network via HTTP UDP 
-
-[SUBSHELL:#SSDP]> 
 ```
 
+### Getting to the goodies
+To pass to the final stage of BRIGHTSTAR in regards to SSDP Discovery you need to set the primary scope (ISS) to the _ID value_ or _Name value_ of the targeted module to use via `setmod 1` or `setmod httpu-discovery`:
+```
+[SUBSHELL:#SSDP]> setmod 1
+[+] BRIGHTSTAR::Info => Module found. Loading statically stored engagement information:
+
+	Name: httpu-discovery
+	Info: Discover SSDP controllers on the local area network via HTTP UDP
+
+[MODULE:#SSDP(httpu-discovery)]$ ?
+
+COMMANDS
+========
+
+help/?	display this inline module information buffer to stdout
+set
+	set OPTION to operator supplied VALUE (i.e, "set <OPTION> <VALUE>")
+
+	0_ALL	return all fields to their default values
+
+show
+	show ALL (default) current module values or "show <OPTION>"
+
+	targets		show supported SSDP header search targets
+	<OPTION>	display information about the targeted modules OPTION
+
+clear		clear the current console buffer (stdout)
+back		return to the invoke SUBSHELL console (BRIGHTSTAR:#SSDP)
+init/start/run	stage the primary execution method (main module) to an ACTIVE state
+```
 
 <br/>
 
