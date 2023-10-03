@@ -125,7 +125,7 @@ quit/q/exit	exit the console application and close stdin
 The **_INVOKE System Subshell_** (ISS) is the inline subshell used for loading the statically configured base _TOML_ configuration files into memory, which are needed by BRIGHTSTAR when setting predefined module options to custom operator defined values.
 
 
-### Staging main modules
+### Staging the main module
 To begin using the core feature set of BRIGHTSTAR you must load the configuration files into system memory by executing `setmod load`:
 ```
 [SUBSHELL:#SSDP]> setmod load
