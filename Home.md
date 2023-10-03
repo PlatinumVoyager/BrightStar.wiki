@@ -38,6 +38,21 @@ MAN:"ssdp:discover"\r\n
 ```
 For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.org/rfc/rfc6886.txt)
 
+<br/>
+
+# Features
++ TAB Completion via the [GNU libreadline](https://tiswww.case.edu/php/chet/readline/rltop.html) library
+  + All separate console instances of the BRIGHTSTAR SSDP framework have individual character buffers with respects to their supported commands
+
++ Advanced table formation via the [libfort](https://github.com/seleznevae/libfort) library by [seleznevae](https://github.com/seleznevae) on Github
++ Command history traversal (_Utilize the arrow keys to sift through previous commands_)
+  + A quantitative amount amassing up to **100** individual commands can be saved for usage indefinitely 
+
++ Modular interface for setting up SSDP Discovery messages
+  + Generous boundary limited modifiable options when building the SSDP Discovery message
+
++ Interchangeable value declarations on _httpu-discovery_ module setup via a base _TOML_ configuration file
+  + _Can be found under_ `src/config/defaultcfg.toml`
 
 <br/>
 
@@ -316,21 +331,6 @@ Upon a successful run you should see the following output displayed to stdout:
 
 ```
 
-<br/>
-
-# Features
-+ TAB Completion via the [GNU libreadline](https://tiswww.case.edu/php/chet/readline/rltop.html) library
-  + All separate console instances of the BRIGHTSTAR SSDP framework have individual character buffers with respects to their supported commands
-
-+ Advanced table formation via the [libfort](https://github.com/seleznevae/libfort) library by [seleznevae](https://github.com/seleznevae) on Github
-+ Command history traversal (_Utilize the arrow keys to sift through previous commands_)
-  + A quantitative amount amassing up to **100** individual commands can be saved for usage indefinitely 
-
-+ Modular interface for setting up SSDP Discovery messages
-  + Generous boundary limited modifiable options when building the SSDP Discovery message
-
-+ Interchangeable value declarations on _httpu-discovery_ module setup via a base _TOML_ configuration file
-  + _Can be found under_ `src/config/defaultcfg.toml`
 
 <br/>
 
