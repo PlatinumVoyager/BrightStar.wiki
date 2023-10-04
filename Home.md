@@ -280,8 +280,9 @@ CURRENT OPTIONS
 	SSDPMX		1
 	PMX		3
 	TIMEOUT		120
+	RECVMAX		0
 
-[+] Executing => "./modules/bin/httpu-discovery.mod 239.255.255.250 1900 upnp:rootdevice 1 3 120"
+[+] Executing => "./modules/bin/httpu-discovery.mod 239.255.255.250 1900 upnp:rootdevice 1 3 120 0"
 [*] Sending target message:
 "
 M-SEARCH * HTTP/1.1
