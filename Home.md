@@ -53,6 +53,7 @@ For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.o
 
 + Interchangeable value declarations on _httpu-discovery_ module setup via a base _TOML_ configuration file
   + _Can be found under_ `src/config/defaultcfg.toml`
++ Ingress SSDP Discovery unicast response rate limiting (_set MAX responses to print to stdout_)
 
 <br/>
 
@@ -339,7 +340,7 @@ Upon a successful run you should see the following output displayed to stdout:
 - [x] Build primary module for SSDP discovery over LAN.
 - [ ] Integrate core SQLite functionality.
 - [ ] Extend HTTPU-DISCOVERY to support additional quality of life feature sets.
-  - [ ] Add MAXCOUNT _TOML_ configuration parameter to support limiting ingress HTTPU unicast responses printed to stdout.
+  - [x] Add MAXCOUNT _TOML_ configuration parameter to support limiting ingress HTTPU unicast responses printed to stdout.
 - [ ] Upon loading base configuration files (modules, and default values for SSDP operations) display file stats below
     including a SHA256 sum, generic EXIF (_Exchangeable Image File Format_) data, etc.
 
