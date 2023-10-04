@@ -344,6 +344,7 @@ Upon a successful run you should see the following output displayed to stdout:
 - [ ] Integrate core SQLite functionality.
 - [ ] Extend HTTPU-DISCOVERY to support additional quality of life feature sets.
   - [x] ~Add RECVMAX _TOML_ configuration parameter to support limiting ingress HTTPU unicast responses printed to stdout.~
+  - [ ] Add unicast SSDP discover response relay feature (<_saved_output_> | less)
 - [ ] Upon loading base configuration files (modules, and default values for SSDP operations) display file stats below
     including a SHA256 sum, generic EXIF (_Exchangeable Image File Format_) data, etc.
 
