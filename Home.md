@@ -65,6 +65,8 @@ _Acquire the primary source files_:
    * `git clone https://github.com/PlatinumVoyager/BrightStar.git && cd BrightStar`
 
 _Build the main modules and install to the `bin` directory_: 
+
+**NOTE:** If you already have the "_libreadline8_", "_readline-common_" and "_libreadline-dev_" packages installed you can skip prompting for install via "_apt_" by calling: `./install.sh --skip-install=yes` otherwise:
    * `./install.sh`
 
 _Then execute_:
