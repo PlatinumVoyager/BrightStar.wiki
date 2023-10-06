@@ -197,15 +197,16 @@ To show all defined default values execute `show`:
 ```
 [MODULE:#SSDP(httpu-discovery)]$ show
 
- Option   Description                                                                       Value           
--------- --------------------------------------------------------------------------------- -----------------
- PORT     primary port of target multicast domain                                           1900            
- MSA      local administrative multicast scope address for SSDP (HTTP/UDP)                  239.255.255.250 
- SOCKT    maximum SO_RCVTIMEO (SOL_SOCKET) timeout duration in seconds                      120             
- SSDPMX   maximum interval for server "wait" response duration in seconds                   1               
- PMX      the maximum amount of packets to send into the target multicast domain            3               
- ST       the engagement string for the root control point via HTTP M-SEARCH header         ssdp:all        
- MANEXT   mandatory extension string for the root control point (must be "ssdp:discover")   ssdp:discover
+ Option    Description                                                                       Value           
+--------- --------------------------------------------------------------------------------- -----------------
+ PORT      primary port of target multicast domain                                           1900            
+ MSA       local administrative multicast scope address for SSDP (HTTP/UDP)                  239.255.255.250 
+ SOCKT     maximum SO_RCVTIMEO (SOL_SOCKET) timeout duration in seconds                      120             
+ SSDPMX    maximum interval for server "wait" response duration in seconds                   1               
+ PMX       the maximum amount of packets to send into the target multicast domain            3               
+ ST        the engagement string for the root control point via HTTP M-SEARCH header         ssdp:all        
+ MANEXT    mandatory extension string for the root control point (must be "ssdp:discover")   ssdp:discover   
+ RECVMAX   the amount of unicast SSDP response messages to print to stdout before exiting    0 (unlimited)
 ```
 This listing shows the minimum options required to execute the primary module successfully. You can set/target an option to change by calling `set <OPTION> <VALUE>` according to the boundaries imposed on that option. Boundaries essentially are limiting factors when it comes to setting custom values to prevent obscure or unsupported input from being supplied by the end user (i.e, operator, you). 
 
