@@ -89,7 +89,7 @@ Using the BRIGHTSTAR SSDP framework requires _zero_ previous experience in setti
 ### Interacting with the locally bound process
 
 You must initialize BRIGHTSTAR with the following command:
-+ `./bin/BRIGHTSTAR --console`
++ `./bin/BRIGHTSTAR` or `./bin/BRIGHTSTAR --console`
 
 ```
 [*] Invoking primary identifier => "--console"
