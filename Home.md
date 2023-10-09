@@ -92,7 +92,6 @@ You must initialize BRIGHTSTAR with the following command:
 + `./bin/BRIGHTSTAR` or `./bin/BRIGHTSTAR --console`
 
 ```
-[*] Invoking primary identifier => "--console"
 [+] BRIGHTSTAR::Info => Console initialized
 
 BRIGHTSTAR v0.9.1 (WireEye 2023)
