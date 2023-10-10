@@ -79,6 +79,8 @@ Using Android? You can still use Brightstar by using [UserLAnd](https://userland
 
 _Initial Setup_:
   1. Locate "**Kali**" under "_Distribution_" within the main startup view.
+     * Click on "Kali" to install system files.
+       * _NOTE_: This operation may take some time as it is downloading critical system information files for the OS.
   1. Locate "*Sessions*" at the bottom of the main startup view and click "Kali (ssh) -> apps" to launch an isolated instance.
   1. Under the default /bin/bash TTY (teletype) prompt execute:
       * `sudo apt update -y && sudo apt upgrade`
