@@ -59,8 +59,9 @@ For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.o
 
 # Setup
 At the current time of development BRIGHTSTAR has **ONLY** been tested on two different architectures.
-  1. Debian ([x86_64](https://en.wikipedia.org/wiki/X86-64))
+  1. Debian ([x86_64](https://en.wikipedia.org/wiki/X86-64)) Linux
   1. Android ([AArch64](https://en.wikipedia.org/wiki/AArch64))
+  1. Windows ([64/32 bit](https://github.com/PlatinumVoyager/BrightStar/wiki/Windows-Support))
 
 ## Debian
 On a Debian based distribution run the following in your default terminal environment (teletype device):
@@ -89,6 +90,9 @@ _Initial Setup_:
 
   1. Install BRIGHTSTAR.
       * `./install.sh`
+
+## Windows
+To build the BRIGHTSTAR SSDP framework inside of a Windows based environment please follow the build instructions [here](https://github.com/PlatinumVoyager/BrightStar/wiki/Windows-Support).
 
 # Usage
 Using the BRIGHTSTAR SSDP framework requires _zero_ previous experience in setting up and or using WireEye. BRIGHTSTAR is a sub-module of the WireEye tool-suite. BRIGHTSTAR is *NOT* a GUI (_Graphical User Interface_) based application. It is a CLI (_Command Line Interface_) based toolset aimed at LAN device data propagation.
