@@ -4,7 +4,7 @@
 
 <p align="center"><i>"Gaze above and know this..all stars eventually die out."</i></p>
 
-<img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/125377fd-14e9-4136-b8a9-c43a47aac441"/>
+[![asciicast](https://asciinema.org/a/612991.svg)](https://asciinema.org/a/612991)
 
 # About
 
