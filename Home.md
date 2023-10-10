@@ -178,8 +178,8 @@ set
 
 	0_ALL	return all fields to their default values
 
-show
-	show ALL (default) current module values or "show <OPTION>"
+show/ls/dir
+		show available default current module values or "show <OPTION>"
 
 	targets		show supported SSDP header search targets
 	<OPTION>	display information about the targeted modules OPTION
