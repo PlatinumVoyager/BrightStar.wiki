@@ -87,7 +87,6 @@ Using an Android device? No root (superuser) access needed.
 <p align="left">You can still utilize BrightStar by installing <a href="https://userland.tech/">User LAnd</a> with <a href="https://www.kali.org/docs/troubleshooting/common-minimum-setup/">Kali Linux</a>.</p>
 
 <br/>
-<br/>
 
 _Initial Setup_:
   1. Launch the **UserLAnd** application.
