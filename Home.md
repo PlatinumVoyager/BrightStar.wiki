@@ -75,7 +75,7 @@ _Build the main modules and install to the `bin` directory_:
    * `./install.sh`
 
 ## Android
-Using Android? You can still use BrightStar by using:
+Using Android? You can still utilize BrightStar by installing:
 <p align="left">
     <img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/c53ad851-ef16-42de-8a81-afcd69e4006d"/>
 </p>
