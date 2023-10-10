@@ -159,7 +159,7 @@ Once these files are properly initialized within the virtually allocated memory 
  1    httpu-discovery   Discover SSDP controllers on the local area network via HTTP UDP 
 ```
 
-To pass to the final stage of BRIGHTSTAR in regards to SSDP Discovery you need to set the primary scope (ISS) to the _ID value_ or _Name value_ of the targeted module to use via `setmod 1` or `setmod httpu-discovery`:
+To pass to the final stage of BRIGHTSTAR in regards to SSDP Discovery you need to stage the primary execution method to an active state by setting the primary scope (ISS) to the _ID value_ or _Name value_ of the targeted module to use via `setmod 1` or `setmod httpu-discovery`:
 ```
 [SUBSHELL:#SSDP]> setmod 1
 [+] BRIGHTSTAR::Info => Module found. Loading statically stored engagement information:
