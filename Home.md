@@ -58,7 +58,7 @@ For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.o
 <br/>
 
 # Setup
-At the current time of development BRIGHTSTAR has **ONLY** been tested on two different architectures
+At the current time of development BRIGHTSTAR has **ONLY** been tested on two different architectures.
   1. Debian ([x86_64](https://en.wikipedia.org/wiki/X86-64))
   1. Android ([AArch64](https://en.wikipedia.org/wiki/AArch64))
 
@@ -74,7 +74,7 @@ _Build the main modules and install to the `bin` directory_:
    * `./install.sh`
 
 ## Android
-Using Android? You can still use Brightstar by using [UserLAnd](https://userland.tech/) with [Kali Linux](https://www.kali.org/docs/troubleshooting/common-minimum-setup/)
+Using Android? You can still use Brightstar by using [UserLAnd](https://userland.tech/) with [Kali Linux](https://www.kali.org/docs/troubleshooting/common-minimum-setup/).
 
 _Initial Setup_:
   1. Locate "**Kali**" under "_Distribution_" within the main startup view.
