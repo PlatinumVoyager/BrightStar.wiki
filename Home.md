@@ -74,7 +74,7 @@ _Build the main modules and install to the `bin` directory_:
    * `./install.sh`
 
 ## Android
-Using Android? You can still use Brightstar by using [UserLAnd](https://userland.tech/) with [Kali Linux].(https://www.kali.org/docs/troubleshooting/common-minimum-setup/)
+Using Android? You can still use Brightstar by using [UserLAnd](https://userland.tech/) with [Kali Linux](https://www.kali.org/docs/troubleshooting/common-minimum-setup/)
 
 _Initial Setup_:
   1. Locate "**Kali**" under "_Distribution_" within the main startup view.
