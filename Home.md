@@ -59,7 +59,7 @@ For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.o
 
 # Setup
 At the current time of development BRIGHTSTAR has **ONLY** been tested on two different architectures.
-  1. Debian ([x86_64](https://en.wikipedia.org/wiki/X86-64)) Linux
+  1. Debian ([x86_64](https://en.wikipedia.org/wiki/X86-64))
   1. Android ([AArch64](https://en.wikipedia.org/wiki/AArch64))
   1. Windows ([64/32 bit](https://github.com/PlatinumVoyager/BrightStar/wiki/Windows-Support))
 
