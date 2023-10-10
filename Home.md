@@ -207,7 +207,7 @@ To show all defined default values execute `show`:
  MANEXT    mandatory extension string for the root control point (must be "ssdp:discover")   ssdp:discover   
  RECVMAX   the amount of unicast SSDP response messages to print to stdout before exiting    0 (unlimited)
 ```
-This listing shows the minimum options required to execute the primary module successfully. You can set/target an option to change by calling `set <OPTION> <VALUE>` according to the boundaries imposed on that option. Boundaries essentially are limiting factors when it comes to setting custom values to prevent obscure or unsupported input from being supplied by the end user (i.e, operator, you). 
+This listing shows the minimum options required to execute the primary module successfully. You can set/target an option to change by calling `set <OPTION> <VALUE>` according to the boundaries imposed on that option. Boundaries are essentially limiting factors when it comes to setting custom values to prevent obscure or unsupported input from being supplied by the end user (i.e, operator, you). 
 
 An example wherein you set the _Search Target_ from "_ssdp:all_" to a predefined value such as "__upnp:rootdevice__" would look like the following:
 ```
