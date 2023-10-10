@@ -90,6 +90,7 @@ Using an Android device? No root (superuser) access needed.
 <br/>
 
 _Initial Setup_:
+  1. Launch the **UserLAnd** application.
   1. Locate "**Kali**" under "_Distribution_" within the main startup view.
      * Click on "Kali" to install system files.
        * _NOTE_: This operation may take some time as it is downloading critical system information files for the OS.
