@@ -75,7 +75,21 @@ _Build the main modules and install to the `bin` directory_:
    * `./install.sh`
 
 ## Android
-Using Android? You can still use Brightstar by using [UserLAnd](https://userland.tech/) with [Kali Linux](https://www.kali.org/docs/troubleshooting/common-minimum-setup/).
+Using Android? You can still use Brightstar by using:
+<p align="left">
+    <img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/c53ad851-ef16-42de-8a81-afcd69e4006d"/>
+</p>
+
+<img align="left" src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/96e135dc-c67f-494f-a7ba-0b370fda1dd2"/>
+
+<br/>
+<br/>
+<br/>
+
+[UserLAnd](https://userland.tech/) with [Kali Linux](https://www.kali.org/docs/troubleshooting/common-minimum-setup/).
+
+
+<br/>
 
 _Initial Setup_:
   1. Locate "**Kali**" under "_Distribution_" within the main startup view.
@@ -88,8 +102,8 @@ _Initial Setup_:
 
   1. Change your current working directory to `$HOME` via: `cd $HOME/`
       * Once your your current working directory is $HOME choose a path to save this repository to.
-      * Example: `cd $HOME && mkdir github` then `cd github && git clone https://github.com/PlatinumVoyager/BrightStar.git && cd BrightStar`
-
+      * Example: `cd $HOME && mkdir github` then:
+          ```cd github && git clone https://github.com/PlatinumVoyager/BrightStar.git && cd BrightStar```
   1. Install BRIGHTSTAR.
       * `./install.sh`
 
