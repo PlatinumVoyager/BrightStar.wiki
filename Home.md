@@ -75,20 +75,18 @@ _Build the main modules and install to the `bin` directory_:
    * `./install.sh`
 
 ## Android
-Using Android? You can still utilize BrightStar by installing:
+Using an Android device? No root (superuser) access needed.
 <p align="left">
     <img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/c53ad851-ef16-42de-8a81-afcd69e4006d"/>
 </p>
 
-<img align="left" src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/96e135dc-c67f-494f-a7ba-0b370fda1dd2"/>
+<p align="left">
+<img src="https://github.com/PlatinumVoyager/BrightStar/assets/116006542/96e135dc-c67f-494f-a7ba-0b370fda1dd2"/>
+</p>
+
+<p align="left">You can still utilize BrightStar by installing <a href="https://userland.tech/">User LAnd</a> with <a href="https://www.kali.org/docs/troubleshooting/common-minimum-setup/">Kali Linux</a>.</p>
 
 <br/>
-<br/>
-<br/>
-
-[UserLAnd](https://userland.tech/) with [Kali Linux](https://www.kali.org/docs/troubleshooting/common-minimum-setup/).
-
-
 <br/>
 
 _Initial Setup_:
