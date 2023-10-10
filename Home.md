@@ -231,9 +231,9 @@ Running `show targets` would produce the following output to stdout:
 │ 1  │ ssdp:all                                               │
 │ 2  │ upnp:rootdevice                                        │
 │ 3  │ urn:schemas-upnp-org:device:WANConnectionDevice:1      │
-│ 4  │ urn:schemas-upnp-org:device:InternetGatewayDevice:1    │
-│ 5  │ urn:schemas-upnp-org:device:InternetGatewayDevice:2    │
-│ 6  │ urn:schemas-upnp-org:device:WANCommonInterfaceConfig:1 │
+│ 4  │ urn:schemas-upnp-org:device:WANCommonInterfaceConfig:1 │
+│ 5  │ urn:schemas-upnp-org:device:InternetGatewayDevice:1    │
+│ 6  │ urn:schemas-upnp-org:device:InternetGatewayDevice:2    │
 │ 7  │ urn:schemas-upnp-org:device:MediaServer:1              │
 │ 8  │ urn:schemas-upnp-org:device:MediaServer:2              │
 │ 9  │ urn:schemas-upnp-org:device:MediaServer:3              │
