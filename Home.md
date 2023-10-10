@@ -98,7 +98,7 @@ _Initial Setup_:
       * `sudo apt update -y && sudo apt upgrade`
       * `sudo apt install gcc make git -y`
 
-  1. Change your current working directory to `$HOME` via: `cd $HOME/`
+  1. Change your current working directory to `$HOME` via `cd $HOME/`.
       * Once your your current working directory is $HOME choose a path to save this repository to.
       * Example: `cd $HOME && mkdir github` then:
           ```cd github && git clone https://github.com/PlatinumVoyager/BrightStar.git && cd BrightStar```
