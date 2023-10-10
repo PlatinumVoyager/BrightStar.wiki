@@ -79,7 +79,7 @@ Using Android? You can still use Brightstar by using [UserLAnd](https://userland
 
 _Initial Setup_:
   1. Locate "**Kali**" under "_Distribution_" within the main startup view.
-  1. Locate "*Sessions*" at the bottom of the view and click "Kali (ssh) -> apps" to launch an isolated instance.
+  1. Locate "*Sessions*" at the bottom of the main startup view and click "Kali (ssh) -> apps" to launch an isolated instance.
   1. Under the default /bin/bash TTY (teletype) prompt execute:
       * `sudo apt update -y && sudo apt upgrade`
       * `sudo apt install gcc make git -y`
@@ -93,6 +93,8 @@ _Initial Setup_:
 
 ## Windows
 To build the BRIGHTSTAR SSDP framework inside of a Windows based environment please follow the build instructions [here](https://github.com/PlatinumVoyager/BrightStar/wiki/Windows-Support).
+
+<br/>
 
 # Usage
 Using the BRIGHTSTAR SSDP framework requires _zero_ previous experience in setting up and or using WireEye. BRIGHTSTAR is a sub-module of the WireEye tool-suite. BRIGHTSTAR is *NOT* a GUI (_Graphical User Interface_) based application. It is a CLI (_Command Line Interface_) based toolset aimed at LAN device data propagation.
