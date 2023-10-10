@@ -58,7 +58,11 @@ For more technical information visit: [RFC:6886 (SSDP)](https://www.rfc-editor.o
 <br/>
 
 # Setup
+At the current time of development BRIGHTSTAR has **ONLY** been tested on two different architectures
+  1. Debian ([x86_64](https://en.wikipedia.org/wiki/X86-64))
+  1. Android ([AArch64](https://en.wikipedia.org/wiki/AArch64))
 
+## Debian
 On a Debian based distribution run the following in your default terminal environment (teletype device):
 
 _Acquire the primary source files_: 
@@ -69,19 +73,22 @@ _Build the main modules and install to the `bin` directory_:
 **NOTE:** If you already have the "_libreadline8_", "_readline-common_" and "_libreadline-dev_" packages installed you can skip prompting for install via "_apt_" by calling: `./install.sh --skip-install=yes` otherwise:
    * `./install.sh`
 
-_Then execute_:
-   * `./bin/BRIGHTSTAR --help`
+## Android
+Using Android? You can still use Brightstar by using [UserLAnd](https://userland.tech/) with [Kali Linux].(https://www.kali.org/docs/troubleshooting/common-minimum-setup/)
 
-Which should send the following informational text to stdout (standard output):
-```
-BRIGHTSTAR v0.9.1 (WireEye 2023)
+_Initial Setup_:
+  1. Locate "**Kali**" under "_Distribution_" within the main startup view.
+  1. Locate "*Sessions*" at the bottom of the view and click "Kali (ssh) -> apps" to launch an isolated instance.
+  1. Under the default /bin/bash TTY (teletype) prompt execute:
+      * `sudo apt update -y && sudo apt upgrade`
+      * `sudo apt install gcc make git -y`
 
-OPERATIONAL HELP
-================
+  1. Change your current working directory to `$HOME` via: `cd $HOME/`
+      * Once your your current working directory is $HOME choose a path to save this repository to.
+      * Example: `cd $HOME && mkdir github` then `cd github && git clone https://github.com/PlatinumVoyager/BrightStar.git && cd BrightStar`
 
--h/--help		show operational support for BRIGHTSTAR
---console		interact with operator console through current process
-```
+  1. Install BRIGHTSTAR.
+      * `./install.sh`
 
 # Usage
 Using the BRIGHTSTAR SSDP framework requires _zero_ previous experience in setting up and or using WireEye. BRIGHTSTAR is a sub-module of the WireEye tool-suite. BRIGHTSTAR is *NOT* a GUI (_Graphical User Interface_) based application. It is a CLI (_Command Line Interface_) based toolset aimed at LAN device data propagation.
