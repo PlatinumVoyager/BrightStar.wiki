@@ -14,7 +14,7 @@
 
 
 # What is SSDP?
-More precisely the *Simple Discovery Service Protocol* is an HTTP over UDP based protocol in which UPnP (Universal Plug n (and) Play) capable devices that are addressed to a LAN invoke the capability to perform automatic service setup, configuration and discovery. Upon establishing a proper Internet Protocol address these devices known as **_SSDP Controllers_** advertise their presence on a network by sending *HTTPU NOTIFY* (NOTIFY * HTTP/1.1) messages to the local administrative multicast scope address (239.255.255.250:1900). SSDP Controllers will wait (listen) on a IPv4 UDP based socket that is registered to receive multicast messages from the reserved SSDP scope address and send an _HTTP UDP unicast_ response message to the **_SSDP Control Point_** that originally initiated the SSDP (_HTTP UDP multicast_) Discovery (M-SEARCH * HTTP/1.1) message.
+More precisely the *Simple Service Discovery Protocol* is an HTTP over UDP based protocol in which UPnP (Universal Plug n (and) Play) capable devices that are addressed to a LAN invoke the capability to perform automatic service setup, configuration and discovery. Upon establishing a proper Internet Protocol address these devices known as **_SSDP Controllers_** advertise their presence on a network by sending *HTTPU NOTIFY* (NOTIFY * HTTP/1.1) messages to the local administrative multicast scope address (239.255.255.250:1900). SSDP Controllers will wait (listen) on a IPv4 UDP based socket that is registered to receive multicast messages from the reserved SSDP scope address and send an _HTTP UDP unicast_ response message to the **_SSDP Control Point_** that originally initiated the SSDP (_HTTP UDP multicast_) Discovery (M-SEARCH * HTTP/1.1) message.
 
 ### Discovery 
 
